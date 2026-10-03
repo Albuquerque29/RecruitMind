@@ -1,0 +1,123 @@
+CREATE TABLE empresa (
+empresa_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+nome VARCHAR(150) NOT NULL,
+cnpj VARCHAR(20) UNIQUE,
+email VARCHAR(150),
+telefone VARCHAR(30),
+criada_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE usuario (
+usuario_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+empresa_id UUID NOT NULL REFERENCES empresa(empresa_id),
+nome VARCHAR(150) NOT NULL,
+email VARCHAR(150) NOT NULL UNIQUE,
+senha_hash TEXT NOT NULL,
+perfil VARCHAR(20) NOT NULL
+CHECK (perfil IN ('recrutador', 'administrador')),
+ativo BOOLEAN NOT NULL DEFAULT TRUE,
+criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE vaga (
+vaga_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+empresa_id UUID NOT NULL REFERENCES empresa(empresa_id),
+titulo VARCHAR(150) NOT NULL,
+descricao TEXT NOT NULL,
+localizacao VARCHAR(150),
+modalidade VARCHAR(20)
+CHECK (modalidade IN ('presencial', 'remoto', 'hibrido')),
+status VARCHAR(20) NOT NULL DEFAULT 'aberta'
+CHECK (status IN ('rascunho', 'aberta', 'pausada', 'encerrada')),
+criada_em TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+encerrada_em TIMESTAMPTZ
+);
+
+CREATE TABLE requisito (
+requisito_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+vaga_id UUID NOT NULL REFERENCES vaga(vaga_id) ON DELETE CASCADE,
+descricao TEXT NOT NULL,
+tipo VARCHAR(30) NOT NULL,
+obrigatorio BOOLEAN NOT NULL DEFAULT TRUE,
+peso INTEGER NOT NULL DEFAULT 1 CHECK (peso > 0)
+);
+
+CREATE TABLE candidato (
+candidato_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+nome VARCHAR(150) NOT NULL,
+email VARCHAR(150),
+telefone VARCHAR(30),
+criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE curriculo (
+curriculo_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+candidato_id UUID NOT NULL REFERENCES candidato(candidato_id),
+nome_arquivo VARCHAR(255) NOT NULL,
+tipo_mime VARCHAR(100) NOT NULL,
+caminho_privado TEXT NOT NULL,
+texto_extraido TEXT,
+enviado_em TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+status_processamento VARCHAR(20) NOT NULL DEFAULT 'pendente'
+CHECK (status_processamento IN
+('pendente', 'processando', 'concluido', 'erro'))
+);
+
+CREATE TABLE candidatura (
+candidatura_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+vaga_id UUID NOT NULL REFERENCES vaga(vaga_id),
+candidato_id UUID NOT NULL REFERENCES candidato(candidato_id),
+curriculo_id UUID REFERENCES curriculo(curriculo_id),
+status VARCHAR(20) NOT NULL DEFAULT 'recebido'
+CHECK (status IN
+('recebido', 'em_analise', 'selecionado',
+'entrevista', 'aprovado', 'rejeitado')),
+criada_em TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+atualizada_em TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+UNIQUE (vaga_id, candidato_id)
+);
+
+CREATE TABLE analise_compatibilidade (
+analise_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+candidatura_id UUID NOT NULL
+REFERENCES candidatura(candidatura_id) ON DELETE CASCADE,
+pontuacao NUMERIC(5,2) NOT NULL
+CHECK (pontuacao >= 0 AND pontuacao <= 100),
+justificativa TEXT NOT NULL,
+criterios_json JSONB,
+versao_modelo VARCHAR(100),
+analisada_em TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+revisada_por_usuario_id UUID REFERENCES usuario(usuario_id)
+);
+
+CREATE TABLE entrevista (
+entrevista_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+candidatura_id UUID NOT NULL
+REFERENCES candidatura(candidatura_id) ON DELETE CASCADE,
+usuario_id UUID REFERENCES usuario(usuario_id),
+data_hora TIMESTAMPTZ NOT NULL,
+modalidade VARCHAR(30),
+observacoes TEXT,
+status VARCHAR(20) NOT NULL DEFAULT 'agendada'
+CHECK (status IN ('agendada', 'realizada', 'cancelada'))
+);
+
+CREATE TABLE historico_status (
+historico_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+candidatura_id UUID NOT NULL
+REFERENCES candidatura(candidatura_id) ON DELETE CASCADE,
+usuario_id UUID REFERENCES usuario(usuario_id),
+status_anterior VARCHAR(20),
+status_novo VARCHAR(20) NOT NULL,
+observacao TEXT,
+alterado_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE observacao (
+observacao_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+candidatura_id UUID NOT NULL
+REFERENCES candidatura(candidatura_id) ON DELETE CASCADE,
+usuario_id UUID REFERENCES usuario(usuario_id),
+texto TEXT NOT NULL,
+criada_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
