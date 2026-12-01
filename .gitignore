@@ -5,3 +5,11 @@ coverage/
 .env
 .env.*
 storage/curriculos/
+
+# .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+appsettings.Development.json
