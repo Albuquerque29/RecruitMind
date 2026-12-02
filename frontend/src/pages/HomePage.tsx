@@ -1,12 +1,14 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import {
   Activity,
-  BriefcaseBusiness,
+  ArrowRight,
+  Briefcase,
   Building2,
   CheckCircle2,
-  LogOut,
   UserCheck,
 } from "lucide-react";
+import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -20,7 +22,7 @@ import { verificarSaudeApi } from "@/services/healthService";
 import type { HealthStatus } from "@/types/health";
 
 export function HomePage() {
-  const { usuario, sair } = useAuth();
+  const { usuario } = useAuth();
   const [saude, setSaude] = useState<HealthStatus | null>(null);
   const [carregando, setCarregando] = useState(false);
 
@@ -35,44 +37,24 @@ export function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white">
-              <BriefcaseBusiness className="h-5 w-5" />
-            </div>
-            <div>
-              <span className="text-base font-semibold text-slate-900">
-                RecruitMind
-              </span>
-              <p className="text-xs text-slate-500">{usuario?.nomeEmpresa}</p>
-            </div>
+    <Layout>
+      <div className="space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+              Painel Inicial
+            </h1>
+            <p className="text-sm text-slate-600">
+              Gerencie suas vagas, requisitos e processos seletivos.
+            </p>
           </div>
-
-          <div className="flex items-center gap-4">
-            <div className="hidden text-right sm:block">
-              <p className="text-sm font-medium text-slate-900">
-                {usuario?.nome}
-              </p>
-              <p className="text-xs text-slate-500">{usuario?.perfil}</p>
-            </div>
-            <Button variant="outline" size="sm" onClick={sair}>
-              <LogOut className="mr-1.5 h-4 w-4" />
-              Sair
-            </Button>
-          </div>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-5xl space-y-6 px-6 py-8">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Painel Inicial
-          </h1>
-          <p className="text-sm text-slate-600">
-            Sessão autenticada via JWT e conectada ao PostgreSQL.
-          </p>
+          <Button asChild>
+            <Link to="/vagas">
+              <Briefcase className="mr-2 h-4 w-4" />
+              Ir para Vagas
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
+          </Button>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">
@@ -129,7 +111,7 @@ export function HomePage() {
             </CardContent>
           </Card>
         </div>
-      </main>
-    </div>
+      </div>
+    </Layout>
   );
 }
