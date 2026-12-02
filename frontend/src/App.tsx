@@ -4,6 +4,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { HomePage } from "@/pages/HomePage";
 import { LoginPage } from "@/pages/LoginPage";
 import { VagasPage } from "@/pages/VagasPage";
+import { CandidaturasPage } from "@/pages/CandidaturasPage";
 
 export function App() {
   return (
@@ -24,6 +25,14 @@ export function App() {
             element={
               <ProtectedRoute>
                 <VagasPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/candidaturas"
+            element={
+              <ProtectedRoute>
+                <CandidaturasPage />
               </ProtectedRoute>
             }
           />
