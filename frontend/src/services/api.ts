@@ -80,3 +80,15 @@ export async function apiDelete(endpoint: string): Promise<void> {
   });
   await tratarResposta<void>(response);
 }
+
+export async function apiPostFormData<T>(
+  endpoint: string,
+  formData: FormData
+): Promise<T> {
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    method: "POST",
+    headers: montarHeaders(false),
+    body: formData,
+  });
+  return tratarResposta<T>(response);
+}

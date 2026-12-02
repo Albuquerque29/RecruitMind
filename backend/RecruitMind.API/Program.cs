@@ -8,6 +8,7 @@ using RecruitMind.Application.Services;
 using RecruitMind.Infrastructure.Auth;
 using RecruitMind.Infrastructure.Persistence;
 using RecruitMind.Infrastructure.Repositories;
+using RecruitMind.Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,6 +23,13 @@ builder.Services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IVagaRepository, VagaRepository>();
 builder.Services.AddScoped<IVagaService, VagaService>();
+builder.Services.AddScoped<ICandidaturaRepository, CandidaturaRepository>();
+builder.Services.AddScoped<ICandidaturaService, CandidaturaService>();
+builder.Services.AddSingleton<IArquivoStorage, LocalArquivoStorage>();
+builder.Services.AddSingleton<IExtratorTextoService, ExtratorTextoService>();
+builder.Services.AddSingleton<IAnaliseIaService, AnaliseIaService>();
+builder.Services.AddSingleton<IFilaProcessamento, FilaProcessamento>();
+builder.Services.AddHostedService<ProcessamentoCurriculoWorker>();
 
 // 3. Autenticação JWT
 var jwtSecret = builder.Configuration["Jwt:Secret"]
