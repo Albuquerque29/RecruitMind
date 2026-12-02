@@ -1,6 +1,13 @@
+using Microsoft.EntityFrameworkCore;
+using RecruitMind.Infrastructure.Persistence;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Registra os Controllers e o Swagger (documentação visual da API)
+// 1. Registra o Banco de Dados PostgreSQL com Entity Framework Core
+builder.Services.AddDbContext<RecruitMindDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// 2. Registra os Controllers e o Swagger (documentação visual da API)
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
