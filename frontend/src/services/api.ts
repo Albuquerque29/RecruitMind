@@ -27,6 +27,10 @@ async function tratarResposta<T>(response: Response): Promise<T> {
     throw new Error(mensagem);
   }
 
+  if (response.status === 204) {
+    return undefined as T;
+  }
+
   return response.json() as Promise<T>;
 }
 
@@ -58,4 +62,21 @@ export async function apiPost<T>(endpoint: string, body: unknown): Promise<T> {
     body: JSON.stringify(body),
   });
   return tratarResposta<T>(response);
+}
+
+export async function apiPatch<T>(endpoint: string, body: unknown): Promise<T> {
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    method: "PATCH",
+    headers: montarHeaders(true),
+    body: JSON.stringify(body),
+  });
+  return tratarResposta<T>(response);
+}
+
+export async function apiDelete(endpoint: string): Promise<void> {
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    method: "DELETE",
+    headers: montarHeaders(false),
+  });
+  await tratarResposta<void>(response);
 }

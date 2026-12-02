@@ -3,6 +3,7 @@ import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { HomePage } from "@/pages/HomePage";
 import { LoginPage } from "@/pages/LoginPage";
+import { VagasPage } from "@/pages/VagasPage";
 
 export function App() {
   return (
@@ -15,6 +16,14 @@ export function App() {
             element={
               <ProtectedRoute>
                 <HomePage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/vagas"
+            element={
+              <ProtectedRoute>
+                <VagasPage />
               </ProtectedRoute>
             }
           />
