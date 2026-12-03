@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import {
   AlertCircle,
   FileText,
@@ -337,27 +338,34 @@ export function CandidaturasPage() {
                     </div>
                   )}
 
-                  <div className="flex items-center justify-between border-t border-slate-100 pt-3">
-                    <span className="text-xs text-slate-500">
-                      Etapa do processo seletivo:
-                    </span>
-                    <select
-                      value={c.status}
-                      onChange={(e) =>
-                        aoMudarStatus(
-                          c.candidaturaId,
-                          e.target.value as StatusCandidatura
-                        )
-                      }
-                      className="h-8 rounded-md border border-input bg-white px-2.5 text-xs"
-                    >
-                      <option value="recebido">Recebido</option>
-                      <option value="em_analise">Em análise</option>
-                      <option value="selecionado">Selecionado</option>
-                      <option value="entrevista">Entrevista</option>
-                      <option value="aprovado">Aprovado</option>
-                      <option value="rejeitado">Rejeitado</option>
-                    </select>
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs text-slate-500">
+                        Etapa:
+                      </span>
+                      <select
+                        value={c.status}
+                        onChange={(e) =>
+                          aoMudarStatus(
+                            c.candidaturaId,
+                            e.target.value as StatusCandidatura
+                          )
+                        }
+                        className="h-8 rounded-md border border-input bg-white px-2.5 text-xs"
+                      >
+                        <option value="recebido">Recebido</option>
+                        <option value="em_analise">Em análise</option>
+                        <option value="selecionado">Selecionado</option>
+                        <option value="entrevista">Entrevista</option>
+                        <option value="aprovado">Aprovado</option>
+                        <option value="rejeitado">Rejeitado</option>
+                      </select>
+                    </div>
+                    <Button variant="outline" size="sm" asChild>
+                      <Link to={`/candidaturas/${c.candidaturaId}`}>
+                        Ver detalhes e entrevistas
+                      </Link>
+                    </Button>
                   </div>
                 </CardContent>
               </Card>

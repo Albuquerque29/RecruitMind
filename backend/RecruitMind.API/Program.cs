@@ -25,6 +25,8 @@ builder.Services.AddScoped<IVagaRepository, VagaRepository>();
 builder.Services.AddScoped<IVagaService, VagaService>();
 builder.Services.AddScoped<ICandidaturaRepository, CandidaturaRepository>();
 builder.Services.AddScoped<ICandidaturaService, CandidaturaService>();
+builder.Services.AddScoped<IPipelineRepository, PipelineRepository>();
+builder.Services.AddScoped<IPipelineService, PipelineService>();
 builder.Services.AddSingleton<IArquivoStorage, LocalArquivoStorage>();
 builder.Services.AddSingleton<IExtratorTextoService, ExtratorTextoService>();
 builder.Services.AddSingleton<IAnaliseIaService, AnaliseIaService>();
