@@ -1,0 +1,46 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RecruitMind.Domain", "RecruitMind.Domain\RecruitMind.Domain.csproj", "{559F1BE3-DAC1-4906-AEBA-E1EADB34D818}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RecruitMind.Application", "RecruitMind.Application\RecruitMind.Application.csproj", "{A18A806A-BCAF-4109-8B61-365A62E936B8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RecruitMind.Infrastructure", "RecruitMind.Infrastructure\RecruitMind.Infrastructure.csproj", "{B5C64CB9-559F-4184-B842-21EC95A49582}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RecruitMind.API", "RecruitMind.API\RecruitMind.API.csproj", "{BD9AA039-82F3-4ED2-90BB-99F7573CCAE8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RecruitMind.Tests", "RecruitMind.Tests\RecruitMind.Tests.csproj", "{C72D9676-4503-4BC5-B0F0-BF30A4EBD825}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{559F1BE3-DAC1-4906-AEBA-E1EADB34D818}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{559F1BE3-DAC1-4906-AEBA-E1EADB34D818}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{559F1BE3-DAC1-4906-AEBA-E1EADB34D818}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{559F1BE3-DAC1-4906-AEBA-E1EADB34D818}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A18A806A-BCAF-4109-8B61-365A62E936B8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A18A806A-BCAF-4109-8B61-365A62E936B8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A18A806A-BCAF-4109-8B61-365A62E936B8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A18A806A-BCAF-4109-8B61-365A62E936B8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B5C64CB9-559F-4184-B842-21EC95A49582}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B5C64CB9-559F-4184-B842-21EC95A49582}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B5C64CB9-559F-4184-B842-21EC95A49582}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B5C64CB9-559F-4184-B842-21EC95A49582}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BD9AA039-82F3-4ED2-90BB-99F7573CCAE8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BD9AA039-82F3-4ED2-90BB-99F7573CCAE8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BD9AA039-82F3-4ED2-90BB-99F7573CCAE8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BD9AA039-82F3-4ED2-90BB-99F7573CCAE8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C72D9676-4503-4BC5-B0F0-BF30A4EBD825}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C72D9676-4503-4BC5-B0F0-BF30A4EBD825}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C72D9676-4503-4BC5-B0F0-BF30A4EBD825}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C72D9676-4503-4BC5-B0F0-BF30A4EBD825}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
