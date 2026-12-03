@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RecruitMind.Infrastructure"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RecruitMind.API", "RecruitMind.API\RecruitMind.API.csproj", "{BD9AA039-82F3-4ED2-90BB-99F7573CCAE8}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RecruitMind.Tests", "RecruitMind.Tests\RecruitMind.Tests.csproj", "{C72D9676-4503-4BC5-B0F0-BF30A4EBD825}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -36,5 +38,9 @@ Global
 		{BD9AA039-82F3-4ED2-90BB-99F7573CCAE8}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BD9AA039-82F3-4ED2-90BB-99F7573CCAE8}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BD9AA039-82F3-4ED2-90BB-99F7573CCAE8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C72D9676-4503-4BC5-B0F0-BF30A4EBD825}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C72D9676-4503-4BC5-B0F0-BF30A4EBD825}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C72D9676-4503-4BC5-B0F0-BF30A4EBD825}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C72D9676-4503-4BC5-B0F0-BF30A4EBD825}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
