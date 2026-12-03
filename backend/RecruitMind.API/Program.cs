@@ -80,18 +80,30 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
-// 5. CORS permitindo o Frontend (Vite/React)
+// 5. CORS permitindo o Frontend local e a URL de produção (FRONTEND_URL)
+var frontendUrl = builder.Configuration["FRONTEND_URL"];
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("FrontendLocal", policy =>
     {
-        policy.WithOrigins("http://localhost:5173")
+        var origens = string.IsNullOrWhiteSpace(frontendUrl)
+            ? new[] { "http://localhost:5173" }
+            : new[] { "http://localhost:5173", frontendUrl.TrimEnd('/') };
+
+        policy.WithOrigins(origens)
               .AllowAnyHeader()
               .AllowAnyMethod();
     });
 });
 
 var app = builder.Build();
+
+// Aplica migrations automaticamente ao iniciar (facilita deploy em nuvem)
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<RecruitMindDbContext>();
+    db.Database.Migrate();
+}
 
 if (app.Environment.IsDevelopment())
 {
