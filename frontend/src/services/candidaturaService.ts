@@ -1,4 +1,4 @@
-import { apiGet, apiPatch, apiPostFormData } from "@/services/api";
+import { apiGet, apiPatch, apiPost, apiPostFormData } from "@/services/api";
 import type { Candidatura, StatusCandidatura } from "@/types/candidatura";
 
 export function listarCandidaturas(vagaId?: string): Promise<Candidatura[]> {
@@ -19,4 +19,8 @@ export function atualizarStatusCandidatura(
     status,
     observacao,
   });
+}
+
+export function reprocessarCandidatura(candidaturaId: string): Promise<void> {
+  return apiPost<void>(`/candidaturas/${candidaturaId}/reprocessar`, {});
 }

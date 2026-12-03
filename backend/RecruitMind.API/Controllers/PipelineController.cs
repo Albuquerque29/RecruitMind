@@ -75,4 +75,38 @@ public class PipelineController : ControllerBase
         var resumo = await _pipelineService.ObterRelatoriosAsync(ObterEmpresaId());
         return Ok(resumo);
     }
+
+    [HttpPatch("entrevistas/{entrevistaId:guid}/status")]
+    public async Task<IActionResult> AtualizarStatusEntrevista(
+        Guid entrevistaId,
+        [FromBody] AtualizarStatusEntrevistaRequest request)
+    {
+        try
+        {
+            var atualizada = await _pipelineService.AtualizarStatusEntrevistaAsync(
+                entrevistaId, ObterEmpresaId(), request.Status);
+            if (atualizada is null) return NotFound();
+            return Ok(atualizada);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { mensagem = ex.Message });
+        }
+    }
+
+    [HttpPatch("candidaturas/{id:guid}/revisao")]
+    public async Task<IActionResult> RevisarAnalise(Guid id, [FromBody] RevisarAnaliseRequest request)
+    {
+        try
+        {
+            var atualizada = await _pipelineService.RevisarAnaliseAsync(
+                id, ObterEmpresaId(), ObterUsuarioId(), request);
+            if (atualizada is null) return NotFound();
+            return Ok(atualizada);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { mensagem = ex.Message });
+        }
+    }
 }

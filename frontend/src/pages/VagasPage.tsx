@@ -37,6 +37,8 @@ export function VagasPage() {
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
+  const [busca, setBusca] = useState("");
+  const [filtroStatus, setFiltroStatus] = useState("todas");
 
   // Campos do formulário de nova vaga
   const [titulo, setTitulo] = useState("");
@@ -141,6 +143,12 @@ export function VagasPage() {
       setErro(err instanceof Error ? err.message : "Erro ao excluir vaga.");
     }
   }
+
+  const vagasFiltradas = vagas.filter((v) => {
+    const bateBusca = v.titulo.toLowerCase().includes(busca.toLowerCase());
+    const bateStatus = filtroStatus === "todas" || v.status === filtroStatus;
+    return bateBusca && bateStatus;
+  });
 
   return (
     <Layout>
@@ -322,18 +330,37 @@ export function VagasPage() {
           </Card>
         )}
 
+        <div className="flex flex-wrap items-center gap-3">
+          <Input
+            placeholder="Buscar vaga por título..."
+            value={busca}
+            onChange={(e) => setBusca(e.target.value)}
+            className="max-w-xs bg-white"
+          />
+          <select
+            value={filtroStatus}
+            onChange={(e) => setFiltroStatus(e.target.value)}
+            className="h-9 rounded-md border border-input bg-white px-3 text-sm"
+          >
+            <option value="todas">Todos os status</option>
+            <option value="aberta">Aberta</option>
+            <option value="pausada">Pausada</option>
+            <option value="rascunho">Rascunho</option>
+            <option value="encerrada">Encerrada</option>
+          </select>
+        </div>
+
         {carregando ? (
           <p className="text-sm text-slate-500">Carregando vagas...</p>
-        ) : vagas.length === 0 ? (
+        ) : vagasFiltradas.length === 0 ? (
           <Card>
             <CardContent className="py-10 text-center text-sm text-slate-500">
-              Nenhuma vaga cadastrada ainda. Clique em &quot;Nova vaga&quot; para
-              começar.
+              Nenhuma vaga encontrada.
             </CardContent>
           </Card>
         ) : (
           <div className="grid gap-4 md:grid-cols-2">
-            {vagas.map((vaga) => (
+            {vagasFiltradas.map((vaga) => (
               <Card key={vaga.vagaId} className="flex flex-col justify-between">
                 <CardHeader>
                   <div className="flex items-start justify-between gap-2">

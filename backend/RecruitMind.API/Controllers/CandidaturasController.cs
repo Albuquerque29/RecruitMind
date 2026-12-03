@@ -100,4 +100,12 @@ public class CandidaturasController : ControllerBase
             return BadRequest(new { mensagem = ex.Message });
         }
     }
+
+    [HttpPost("{id:guid}/reprocessar")]
+    public async Task<IActionResult> Reprocessar(Guid id)
+    {
+        var ok = await _candidaturaService.ReprocessarAsync(id, ObterEmpresaId());
+        if (!ok) return NotFound();
+        return Accepted(new { mensagem = "Currículo reenviado para análise." });
+    }
 }

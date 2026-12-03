@@ -1,12 +1,11 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  Activity,
   ArrowRight,
+  BarChart3,
   Briefcase,
   Building2,
-  CheckCircle2,
-  UserCheck,
+  ShieldCheck,
+  Users,
 } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
@@ -18,99 +17,119 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { useAuth } from "@/contexts/AuthContext";
-import { verificarSaudeApi } from "@/services/healthService";
-import type { HealthStatus } from "@/types/health";
 
 export function HomePage() {
   const { usuario } = useAuth();
-  const [saude, setSaude] = useState<HealthStatus | null>(null);
-  const [carregando, setCarregando] = useState(false);
-
-  async function testarConexao() {
-    setCarregando(true);
-    try {
-      const dados = await verificarSaudeApi();
-      setSaude(dados);
-    } finally {
-      setCarregando(false);
-    }
-  }
 
   return (
     <Layout>
-      <div className="space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-              Painel Inicial
-            </h1>
-            <p className="text-sm text-slate-600">
-              Gerencie suas vagas, requisitos e processos seletivos.
-            </p>
+      <div className="space-y-8">
+        <div className="rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 p-8 text-white shadow-sm">
+          <p className="text-xs font-medium uppercase tracking-wider text-indigo-100">
+            Bem-vindo de volta
+          </p>
+          <h1 className="mt-1 text-3xl font-bold tracking-tight">
+            Olá, {usuario?.nome}
+          </h1>
+          <p className="mt-2 max-w-xl text-sm text-indigo-100">
+            Gerencie suas vagas, acompanhe a análise automática de currículos e
+            organize entrevistas da {usuario?.nomeEmpresa} em um só lugar.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button variant="secondary" asChild>
+              <Link to="/vagas">
+                <Briefcase className="mr-2 h-4 w-4" />
+                Gerenciar Vagas
+              </Link>
+            </Button>
+            <Button
+              variant="outline"
+              className="border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+              asChild
+            >
+              <Link to="/candidaturas">
+                <Users className="mr-2 h-4 w-4" />
+                Ver Candidaturas
+              </Link>
+            </Button>
           </div>
-          <Button asChild>
-            <Link to="/vagas">
-              <Briefcase className="mr-2 h-4 w-4" />
-              Ir para Vagas
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
-          </Button>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
-          <Card>
+        <div className="grid gap-4 md:grid-cols-3">
+          <Card className="transition-shadow hover:shadow-md">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <UserCheck className="h-4 w-4 text-indigo-600" />
-                Usuário autenticado
+                <Briefcase className="h-4 w-4 text-indigo-600" />
+                Vagas e Requisitos
               </CardTitle>
-              <CardDescription>Dados retornados pelo token JWT</CardDescription>
+              <CardDescription>
+                Crie vagas e defina pesos para cada critério.
+              </CardDescription>
             </CardHeader>
-            <CardContent className="space-y-2 text-sm text-slate-700">
-              <p>
-                <span className="font-medium text-slate-900">Nome:</span>{" "}
-                {usuario?.nome}
-              </p>
-              <p>
-                <span className="font-medium text-slate-900">E-mail:</span>{" "}
-                {usuario?.email}
-              </p>
-              <p className="flex items-center gap-1.5">
-                <Building2 className="h-4 w-4 text-slate-400" />
-                <span className="font-medium text-slate-900">Empresa:</span>{" "}
-                {usuario?.nomeEmpresa}
-              </p>
+            <CardContent>
+              <Button variant="ghost" size="sm" className="px-0" asChild>
+                <Link to="/vagas">
+                  Acessar vagas <ArrowRight className="ml-1.5 h-4 w-4" />
+                </Link>
+              </Button>
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="transition-shadow hover:shadow-md">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <Activity className="h-4 w-4 text-indigo-600" />
-                Status da API
+                <Users className="h-4 w-4 text-indigo-600" />
+                Triagem com IA
               </CardTitle>
-              <CardDescription>Comunicação com o backend .NET 8</CardDescription>
+              <CardDescription>
+                Envie currículos em PDF/DOCX e veja o ranking.
+              </CardDescription>
             </CardHeader>
-            <CardContent className="space-y-3">
-              {saude && (
-                <div className="flex items-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 p-2.5 text-sm text-emerald-800">
-                  <CheckCircle2 className="h-4 w-4 shrink-0" />
-                  <span>
-                    {saude.sistema} ({saude.status})
-                  </span>
-                </div>
-              )}
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={testarConexao}
-                disabled={carregando}
-              >
-                {carregando ? "Verificando..." : "Verificar API"}
+            <CardContent>
+              <Button variant="ghost" size="sm" className="px-0" asChild>
+                <Link to="/candidaturas">
+                  Abrir candidaturas <ArrowRight className="ml-1.5 h-4 w-4" />
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+
+          <Card className="transition-shadow hover:shadow-md">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-base">
+                <BarChart3 className="h-4 w-4 text-indigo-600" />
+                Relatórios e Funil
+              </CardTitle>
+              <CardDescription>
+                Acompanhe indicadores e etapas do processo.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button variant="ghost" size="sm" className="px-0" asChild>
+                <Link to="/relatorios">
+                  Ver relatórios <ArrowRight className="ml-1.5 h-4 w-4" />
+                </Link>
               </Button>
             </CardContent>
           </Card>
         </div>
+
+        <Card>
+          <CardContent className="flex flex-wrap items-center justify-between gap-4 py-4 text-sm text-slate-600">
+            <div className="flex items-center gap-2">
+              <Building2 className="h-4 w-4 text-slate-400" />
+              <span>
+                Empresa: <strong className="text-slate-900">{usuario?.nomeEmpresa}</strong>
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-indigo-600" />
+              <span>
+                Perfil: <strong className="capitalize text-slate-900">{usuario?.perfil}</strong>
+              </span>
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </Layout>
   );

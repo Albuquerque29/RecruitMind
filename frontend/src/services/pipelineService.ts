@@ -1,4 +1,4 @@
-import { apiGet, apiPost } from "@/services/api";
+import { apiGet, apiPatch, apiPost } from "@/services/api";
 import type {
   CandidaturaDetalhe,
   Entrevista,
@@ -34,4 +34,24 @@ export function adicionarObservacao(
 
 export function obterRelatorios(): Promise<RelatorioResumo> {
   return apiGet<RelatorioResumo>("/pipeline/relatorios");
+}
+
+export function atualizarStatusEntrevista(
+  entrevistaId: string,
+  status: "agendada" | "realizada" | "cancelada"
+): Promise<Entrevista> {
+  return apiPatch<Entrevista>(`/pipeline/entrevistas/${entrevistaId}/status`, {
+    status,
+  });
+}
+
+export function revisarAnalise(
+  candidaturaId: string,
+  pontuacao: number,
+  justificativa: string
+) {
+  return apiPatch(`/pipeline/candidaturas/${candidaturaId}/revisao`, {
+    pontuacao,
+    justificativa,
+  });
 }

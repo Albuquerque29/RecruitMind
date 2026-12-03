@@ -31,6 +31,14 @@ public class PipelineRepository : IPipelineRepository
             .FirstOrDefaultAsync(c => c.CandidaturaId == candidaturaId && c.Vaga.EmpresaId == empresaId);
     }
 
+    public Task<Entrevista?> ObterEntrevistaAsync(Guid entrevistaId, Guid empresaId)
+    {
+        return _context.Entrevistas
+            .Include(e => e.Candidatura)
+                .ThenInclude(c => c.Vaga)
+            .FirstOrDefaultAsync(e => e.EntrevistaId == entrevistaId && e.Candidatura.Vaga.EmpresaId == empresaId);
+    }
+
     public async Task AdicionarEntrevistaAsync(Entrevista entrevista)
     {
         _context.Entrevistas.Add(entrevista);
@@ -41,6 +49,11 @@ public class PipelineRepository : IPipelineRepository
     {
         _context.Observacoes.Add(observacao);
         await _context.SaveChangesAsync();
+    }
+
+    public Task SalvarAlteracoesAsync()
+    {
+        return _context.SaveChangesAsync();
     }
 
     public async Task<RelatorioResumoDto> ObterResumoEmpresaAsync(Guid empresaId)
