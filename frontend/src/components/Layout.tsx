@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { NavLink } from "react-router-dom";
-import { BriefcaseBusiness, LayoutDashboard, LogOut, Briefcase, Users } from "lucide-react";
+import { BriefcaseBusiness, LayoutDashboard, LogOut, Briefcase, Users, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -43,6 +43,10 @@ export function Layout({ children }: { children: ReactNode }) {
               <NavLink to="/candidaturas" className={linkClass}>
                 <Users className="h-4 w-4" />
                 Candidaturas
+              </NavLink>
+              <NavLink to="/relatorios" className={linkClass}>
+                <BarChart3 className="h-4 w-4" />
+                Relatórios
               </NavLink>
             </nav>
           </div>

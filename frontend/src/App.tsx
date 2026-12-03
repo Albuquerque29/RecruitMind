@@ -5,6 +5,8 @@ import { HomePage } from "@/pages/HomePage";
 import { LoginPage } from "@/pages/LoginPage";
 import { VagasPage } from "@/pages/VagasPage";
 import { CandidaturasPage } from "@/pages/CandidaturasPage";
+import { CandidaturaDetalhePage } from "@/pages/CandidaturaDetalhePage";
+import { RelatoriosPage } from "@/pages/RelatoriosPage";
 
 export function App() {
   return (
@@ -33,6 +35,22 @@ export function App() {
             element={
               <ProtectedRoute>
                 <CandidaturasPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/candidaturas/:id"
+            element={
+              <ProtectedRoute>
+                <CandidaturaDetalhePage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/relatorios"
+            element={
+              <ProtectedRoute>
+                <RelatoriosPage />
               </ProtectedRoute>
             }
           />
