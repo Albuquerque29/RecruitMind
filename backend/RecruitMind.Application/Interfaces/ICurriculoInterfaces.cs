@@ -49,4 +49,5 @@ public interface ICandidaturaService
         string nomeArquivo,
         string tipoMime);
     Task<CandidaturaDto?> AtualizarStatusAsync(Guid candidaturaId, Guid empresaId, Guid usuarioId, AtualizarStatusCandidaturaRequest request);
+    Task<bool> ReprocessarAsync(Guid candidaturaId, Guid empresaId);
 }

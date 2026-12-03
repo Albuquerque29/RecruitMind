@@ -136,6 +136,17 @@ public class CandidaturaService : ICandidaturaService
         return Mapear(candidatura);
     }
 
+    public async Task<bool> ReprocessarAsync(Guid candidaturaId, Guid empresaId)
+    {
+        var candidatura = await _candidaturaRepository.ObterPorIdAsync(candidaturaId, empresaId);
+        if (candidatura?.Curriculo is null) return false;
+
+        candidatura.Curriculo.StatusProcessamento = "pendente";
+        await _candidaturaRepository.SalvarAlteracoesAsync();
+        await _filaProcessamento.EnfileirarAsync(candidatura.CandidaturaId);
+        return true;
+    }
+
     private static CandidaturaDto Mapear(Candidatura c)
     {
         return new CandidaturaDto

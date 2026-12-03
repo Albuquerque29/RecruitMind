@@ -59,6 +59,17 @@ public class CriarObservacaoRequest
     public string Texto { get; set; } = string.Empty;
 }
 
+public class AtualizarStatusEntrevistaRequest
+{
+    public string Status { get; set; } = string.Empty;
+}
+
+public class RevisarAnaliseRequest
+{
+    public decimal Pontuacao { get; set; }
+    public string Justificativa { get; set; } = string.Empty;
+}
+
 public class EtapaContagemDto
 {
     public string Status { get; set; } = string.Empty;

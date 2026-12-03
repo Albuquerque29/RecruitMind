@@ -24,6 +24,7 @@ import {
   atualizarStatusCandidatura,
   enviarCandidatura,
   listarCandidaturas,
+  reprocessarCandidatura,
 } from "@/services/candidaturaService";
 import { listarVagas } from "@/services/vagaService";
 import type { Candidatura, StatusCandidatura } from "@/types/candidatura";
@@ -320,9 +321,21 @@ export function CandidaturasPage() {
                           {c.analise.pontuacao}% compatível
                         </span>
                       ) : (
-                        <span className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs text-slate-600">
-                          Processamento: {c.statusProcessamentoCurriculo}
-                        </span>
+                        <div className="flex items-center gap-2">
+                          <span className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs text-slate-600">
+                            Processamento: {c.statusProcessamentoCurriculo}
+                          </span>
+                          <Button
+                            variant="outline"
+                            size="xs"
+                            onClick={async () => {
+                              await reprocessarCandidatura(c.candidaturaId);
+                              setTimeout(() => void carregarTudo(vagaFiltro), 1200);
+                            }}
+                          >
+                            Reprocessar
+                          </Button>
+                        </div>
                       )}
                     </div>
                   </div>

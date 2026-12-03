@@ -3,9 +3,11 @@ import { Link, useParams } from "react-router-dom";
 import {
   ArrowLeft,
   Calendar,
+  CheckCircle2,
   History,
   MessageSquare,
   Sparkles,
+  XCircle,
 } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
@@ -21,7 +23,9 @@ import { Label } from "@/components/ui/label";
 import {
   adicionarObservacao,
   agendarEntrevista,
+  atualizarStatusEntrevista,
   obterDetalheCandidatura,
+  revisarAnalise,
 } from "@/services/pipelineService";
 import type { CandidaturaDetalhe } from "@/types/pipeline";
 
@@ -34,6 +38,9 @@ export function CandidaturaDetalhePage() {
   const [modalidade, setModalidade] = useState("online");
   const [obsEntrevista, setObsEntrevista] = useState("");
   const [textoObservacao, setTextoObservacao] = useState("");
+  const [editandoNota, setEditandoNota] = useState(false);
+  const [novaPontuacao, setNovaPontuacao] = useState(0);
+  const [novaJustificativa, setNovaJustificativa] = useState("");
 
   async function carregar() {
     if (!id) return;
@@ -41,6 +48,10 @@ export function CandidaturaDetalhePage() {
     try {
       const dados = await obterDetalheCandidatura(id);
       setDetalhe(dados);
+      if (dados.analise) {
+        setNovaPontuacao(dados.analise.pontuacao);
+        setNovaJustificativa(dados.analise.justificativa);
+      }
     } finally {
       setCarregando(false);
     }
@@ -68,6 +79,22 @@ export function CandidaturaDetalhePage() {
     if (!id || !textoObservacao.trim()) return;
     await adicionarObservacao(id, textoObservacao);
     setTextoObservacao("");
+    await carregar();
+  }
+
+  async function aoRevisarNota(e: FormEvent) {
+    e.preventDefault();
+    if (!id) return;
+    await revisarAnalise(id, novaPontuacao, novaJustificativa);
+    setEditandoNota(false);
+    await carregar();
+  }
+
+  async function aoMudarStatusEntrevista(
+    entrevistaId: string,
+    status: "realizada" | "cancelada"
+  ) {
+    await atualizarStatusEntrevista(entrevistaId, status);
     await carregar();
   }
 
@@ -99,19 +126,88 @@ export function CandidaturaDetalhePage() {
           <div className="grid gap-6 lg:grid-cols-2">
             {detalhe.analise && (
               <Card className="lg:col-span-2">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-base">
-                    <Sparkles className="h-4 w-4 text-indigo-600" />
-                    Análise de Compatibilidade ({detalhe.analise.pontuacao}%)
-                  </CardTitle>
-                  <CardDescription>
-                    Modelo: {detalhe.analise.versaoModelo}
-                  </CardDescription>
+                <CardHeader className="flex flex-row items-start justify-between gap-4">
+                  <div>
+                    <CardTitle className="flex items-center gap-2 text-base">
+                      <Sparkles className="h-4 w-4 text-indigo-600" />
+                      Análise de Compatibilidade ({detalhe.analise.pontuacao}%)
+                    </CardTitle>
+                    <CardDescription>
+                      Modelo: {detalhe.analise.versaoModelo}
+                    </CardDescription>
+                  </div>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setEditandoNota((v) => !v)}
+                  >
+                    {editandoNota ? "Cancelar revisão" : "Revisar nota"}
+                  </Button>
                 </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-slate-700">
-                    {detalhe.analise.justificativa}
-                  </p>
+                <CardContent className="space-y-4">
+                  {editandoNota ? (
+                    <form onSubmit={aoRevisarNota} className="space-y-3 rounded-md border border-slate-200 bg-slate-50 p-3">
+                      <div className="space-y-1">
+                        <Label htmlFor="novaPontuacao">Pontuação (0 a 100)</Label>
+                        <Input
+                          id="novaPontuacao"
+                          type="number"
+                          min={0}
+                          max={100}
+                          step="0.5"
+                          value={novaPontuacao}
+                          onChange={(e) => setNovaPontuacao(Number(e.target.value))}
+                          className="w-32 bg-white"
+                        />
+                      </div>
+                      <div className="space-y-1">
+                        <Label htmlFor="novaJustificativa">Justificativa</Label>
+                        <textarea
+                          id="novaJustificativa"
+                          rows={3}
+                          value={novaJustificativa}
+                          onChange={(e) => setNovaJustificativa(e.target.value)}
+                          className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm"
+                        />
+                      </div>
+                      <Button type="submit" size="sm">
+                        Salvar revisão
+                      </Button>
+                    </form>
+                  ) : (
+                    <p className="text-sm text-slate-700">
+                      {detalhe.analise.justificativa}
+                    </p>
+                  )}
+
+                  {detalhe.analise.criteriosJson && (() => {
+                    try {
+                      const lista = JSON.parse(detalhe.analise.criteriosJson) as {
+                        requisito: string;
+                        atendido: boolean;
+                      }[];
+                      if (!Array.isArray(lista) || lista.length === 0) return null;
+                      return (
+                        <div className="grid gap-2 pt-2 sm:grid-cols-2">
+                          {lista.map((item, idx) => (
+                            <div
+                              key={idx}
+                              className="flex items-center gap-2 rounded-md border border-slate-200 px-3 py-2 text-xs"
+                            >
+                              {item.atendido ? (
+                                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                              ) : (
+                                <XCircle className="h-4 w-4 shrink-0 text-slate-400" />
+                              )}
+                              <span className="text-slate-700">{item.requisito}</span>
+                            </div>
+                          ))}
+                        </div>
+                      );
+                    } catch {
+                      return null;
+                    }
+                  })()}
                 </CardContent>
               </Card>
             )}
@@ -170,16 +266,50 @@ export function CandidaturaDetalhePage() {
                     {detalhe.entrevistas.map((ent) => (
                       <li
                         key={ent.entrevistaId}
-                        className="rounded-md border border-slate-200 p-2.5 text-sm"
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-slate-200 p-2.5 text-sm"
                       >
-                        <p className="font-medium text-slate-900">
-                          {new Date(ent.dataHora).toLocaleString("pt-BR")} (
-                          {ent.modalidade})
-                        </p>
-                        {ent.observacoes && (
-                          <p className="text-xs text-slate-600">
-                            {ent.observacoes}
+                        <div>
+                          <p className="font-medium text-slate-900">
+                            {new Date(ent.dataHora).toLocaleString("pt-BR")} (
+                            {ent.modalidade}) —{" "}
+                            <span className="capitalize text-indigo-700">
+                              {ent.status}
+                            </span>
                           </p>
+                          {ent.observacoes && (
+                            <p className="text-xs text-slate-600">
+                              {ent.observacoes}
+                            </p>
+                          )}
+                        </div>
+                        {ent.status === "agendada" && (
+                          <div className="flex gap-1.5">
+                            <Button
+                              variant="outline"
+                              size="xs"
+                              onClick={() =>
+                                aoMudarStatusEntrevista(
+                                  ent.entrevistaId,
+                                  "realizada"
+                                )
+                              }
+                            >
+                              Concluir
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="xs"
+                              className="text-red-600"
+                              onClick={() =>
+                                aoMudarStatusEntrevista(
+                                  ent.entrevistaId,
+                                  "cancelada"
+                                )
+                              }
+                            >
+                              Cancelar
+                            </Button>
+                          </div>
                         )}
                       </li>
                     ))}
